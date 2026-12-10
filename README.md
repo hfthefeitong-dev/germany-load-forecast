@@ -234,7 +234,7 @@ Backtests, however careful, are looked at repeatedly. The final test is prospect
 - **Pre-registered.** Hypotheses, metrics and the evaluation date are fixed in [`project/live/PREREGISTRATION.md`](project/live/PREREGISTRATION.md), all settings in [`project/live/settings.json`](project/live/settings.json), both committed before the first live day.
 - **Nothing is backfilled.** A manifest per day records when the file was written and what data was available; late or missing days are excluded.
 - **It settles the open questions.** Whether the morning load (H2) and fine-tuning (H3) help is decided here, not in the backtest.
-- Interim scores: [`project/reports/LIVE.md`](project/reports/LIVE.md). The pre-registered evaluation follows after at least 60 on-time days, not before December 2026.
+- **Result.** The pre-registered evaluation ([`project/reports/LIVE_EVALUATION.md`](project/reports/LIVE_EVALUATION.md)) was run on 2026-12-10 over 64 on-time days (2 October to 9 December 2026). The ensemble's MAPE was 2.32 %, against 3.93 % for the official forecast and 3.00 % for the official forecast with bias correction; both differences are significant (Diebold-Mariano, p < 0.001), so the primary hypothesis H1 holds. The morning load helped (H2: 2.21 % → 2.03 %, p = 0.011). Fine-tuning did not help significantly (H3: 2.32 % → 2.22 %, p = 0.13). The probabilistic forecast beat its benchmark (pinball loss −27 %, p < 0.001), with 80 % and 90 % intervals covering 81.5 % and 89.3 % of the hours (H4). Daily interim scores continue in [`project/reports/LIVE.md`](project/reports/LIVE.md).
 
 ---
 
@@ -296,6 +296,7 @@ python -m loadfc finetune        # ~40 min on GPU: reports/FINETUNE.md
 python -m loadfc pv              # ~15 min: reports/PV.md
 python -m loadfc probabilistic   # ~10 min: reports/PROBABILISTIC.md
 python -m loadfc live --dry-run  # one live forecast, without storing it
+python -m loadfc live_final      # pre-registered live evaluation: reports/LIVE_EVALUATION.md
 ```
 
 `all` runs `run`, `ablation`, `chronos` and `summary` in order. Each reporting step writes its own file in `reports/` (`summary` writes `RESULTS.md` and `results.json`), so the steps never overwrite each other.
@@ -315,7 +316,8 @@ project/
     cost.py         imbalance cost
     experiments.py  upper bound, bias correction, morning load, fine-tuning, PV capacity
     capacity.py     installed PV and battery capacity (Energy-Charts)
-    live.py         daily live forecasts and their evaluation
+    live.py         daily live forecasts and their interim scores
+    live_evaluation.py  the pre-registered live evaluation
   tests/            leakage, calendar, bias-correction and cutoff tests
   reports/          RESULTS.md, EXPERIMENTS.md, results.json, figures
   live/             pre-registration, frozen settings, daily forecasts
