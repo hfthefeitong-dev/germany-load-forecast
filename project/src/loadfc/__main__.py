@@ -15,6 +15,7 @@ Run the steps in this order, or all at once with `all`:
     python -m loadfc live_setup     # freeze live settings (once)
     python -m loadfc live [--dry-run]  # issue today's forecast for tomorrow
     python -m loadfc live_eval      # score live forecasts, writes reports/LIVE.md
+    python -m loadfc live_final     # pre-registered evaluation, writes reports/LIVE_EVALUATION.md
 
 Only `summary` writes to reports/. The earlier steps save intermediate
 results to data/processed/, so no step overwrites another step's output.
@@ -367,6 +368,13 @@ def live_eval() -> None:
     print("\n".join(md))
 
 
+def live_final() -> None:
+    """The pre-registered live evaluation. Writes reports/LIVE_EVALUATION.md and reports/live_evaluation.json."""
+    from . import live_evaluation
+
+    print(live_evaluation.render(live_evaluation.run()))
+
+
 def all_steps() -> None:
     run()
     ablation()
@@ -377,7 +385,7 @@ def all_steps() -> None:
 if __name__ == "__main__":
     commands = {"download": download, "run": run, "ablation": ablation, "chronos": chronos,
                 "summary": summary, "all": all_steps, "experiments": experiments, "finetune": finetune, "pv": pv, "probabilistic": probabilistic,
-                "live_setup": live_setup, "live": live, "live_eval": live_eval}
+                "live_setup": live_setup, "live": live, "live_eval": live_eval, "live_final": live_final}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         print(__doc__)
         sys.exit(1)
