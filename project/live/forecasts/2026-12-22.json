@@ -1,0 +1,30 @@
+{
+  "target_date": "2026-12-22",
+  "started_at_local": "2026-12-21T13:47:06.287986+01:00",
+  "issued_at_utc": "2026-12-21T12:47:35.290090+00:00",
+  "issued_at_local": "2026-12-21T13:47:35.290090+01:00",
+  "deadline_local": "2026-12-21T12:00:00+01:00",
+  "on_time": false,
+  "dry_run": false,
+  "data": {
+    "last_load_hour_local": "2026-12-21 12:00:00+01:00",
+    "yesterday_complete (day D-2)": true,
+    "morning_complete_until_08": true,
+    "weather_for_target_complete": true
+  },
+  "variants_missing": [],
+  "models": {
+    "lgbm_month": "2026-12",
+    "chronos_ft": true
+  },
+  "code_commit": "16824ae9aa3e2a878de59f68b2f98c944ec54e55",
+  "code_uncommitted_changes": false,
+  "versions": {
+    "python": "3.12.3",
+    "lightgbm": "4.7.0",
+    "pandas": "3.0.6",
+    "torch": "2.11.0+cu128",
+    "chronos": "2.3.2"
+  },
+  "sha256_csv": "4d0ca33f93f3a66c9dd11acbb23d88b7db3ee45d464c90320318f11addd1c67e"
+}
