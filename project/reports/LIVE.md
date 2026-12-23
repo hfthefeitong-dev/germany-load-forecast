@@ -23,5 +23,5 @@ On-time live forecasts with known actuals: 74 days. The pre-registered evaluatio
 
 | method                               |   mean pinball MW |   coverage 80 % (P10-P90) |   coverage 90 % (P5-P95) |   width 80 % MW |   median MAPE % |   hours |
 |:-------------------------------------|------------------:|--------------------------:|-------------------------:|----------------:|----------------:|--------:|
-| avg(LightGBM + conformal, Chronos-2) |            387.65 |                     79.91 |                    88.69 |         4237.66 |            2.33 |    1777 |
-| official + conformal (benchmark)     |            534.56 |                     69.05 |                    79.68 |         4598.92 |            3.17 |    1777 |
+| avg(LightGBM + conformal, Chronos-2) |            387.47 |                     79.91 |                    88.69 |         4237.66 |            2.33 |    1777 |
+| official + conformal (benchmark)     |            534.39 |                     69.05 |                    79.63 |         4598.92 |            3.17 |    1777 |
